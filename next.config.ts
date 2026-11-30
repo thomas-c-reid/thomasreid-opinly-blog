@@ -16,6 +16,14 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: "/", destination: "/blog", permanent: false }];
   },
+  // A throwaway demo shouldn't compete in search results. SEO is fully wired
+  // (metadata, JSON-LD, sitemap); set ALLOW_INDEXING=true to go live. A header
+  // rather than a meta tag, so it also covers the feed and sitemap and can't be
+  // overridden by page metadata. (Vercel already noindexes preview URLs.)
+  async headers() {
+    if (process.env.ALLOW_INDEXING === "true") return [];
+    return [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex" }] }];
+  },
   turbopack: {
     rules: {
       "*.css": {

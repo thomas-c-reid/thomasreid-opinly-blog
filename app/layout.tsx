@@ -33,6 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Link href={blogPath(opinlyConfig)} className="font-semibold tracking-tight">
               {opinlyConfig.siteName}
             </Link>
+            <a href={blogPath(opinlyConfig, "rss.xml")} className="text-sm text-neutral-500 hover:underline">
+              RSS
+            </a>
           </div>
         </header>
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-10">{children}</main>

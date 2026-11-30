@@ -1,14 +1,13 @@
 import "server-only";
 import { createOpinlyClient } from "@opinly/backend";
+import { OPINLY_CACHE_TAG } from "@/lib/cache";
 
-/** Every Opinly fetch carries this tag, so the webhook can drop them all at once. */
-export const OPINLY_CACHE_TAG = "opinly";
+export { OPINLY_CACHE_TAG, PAGE_SIZE } from "@/lib/cache";
 
-/** Posts per page on every listing (blog home, category, tag, author). */
-export const PAGE_SIZE = 12;
-
-// Reads OPINLY_API_KEY from the environment. `server-only` makes importing this
-// from a Client Component a build error, so the key can never reach the browser.
+// Reads OPINLY_API_KEY from the environment and throws without it, so a
+// misconfigured deploy fails at build rather than shipping a broken blog.
+// `server-only` makes importing this from a Client Component a build error,
+// so the key can never reach the browser.
 //
 // Responses go into Next's data cache under one tag. The webhook is what keeps
 // content fresh; the hour-long revalidate is only a backstop for a missed

@@ -4,7 +4,7 @@ A small blog that renders posts from my Opinly account through the Opinly SDK, b
 
 - **Live:** https://thomasreid-opinly-blog-six.vercel.app/blog
 - **Stack:** Next.js 16 (App Router) on Vercel, `@opinly/backend` · `@opinly/next` · `@opinly/react` · `@opinly/shared` 1.10
-- **Time:** about 1¼ hours of build time, across two sessions
+- **Time:** about 1¼ hours of build time across two sessions, well inside the 3-hour limit ([breakdown](#time-spent))
 
 ## What it does
 
@@ -109,11 +109,23 @@ Most severe first. The spec invites notes on SDK problems, and these are the one
 ## With more time
 
 - **Analytics pixel:** Opinly's setup prompt suggests it. It sets no cookies, but it does store a visitor ID in localStorage, so I'd agree a consent approach under PECR/GDPR first. I'd also track one real conversion rather than "as much signal as possible".
+- **Live draft preview.** Preview deployments cache content the same way production does, and the webhook only targets production. A preview therefore shows drafts as they were at build time, and later edits can take up to an hour to appear. The fix is to make the client use `no-store` and render each request on demand whenever `OPINLY_SHOW_DRAFT` is on.
 - **`next/image` for post images** via the renderer's `components` prop, with `cdn.opinly.ai` as a remote pattern, for responsive sizes.
 - **A post-deploy Playwright smoke test** against the preview URL, plus alerting on failed webhook deliveries.
 - **Cache Components migration** (`'use cache'`, `cacheTag('opinly')`, `cacheLife`), once the SDK documents it.
 - **Rate limiting** on `/api/posts` (a Vercel firewall rule), a custom domain, and a Lighthouse and accessibility pass.
 - **Search:** the API has no search endpoint, so this would need a build-time index or API support.
+
+## Time spent
+
+About **1 hour 15 minutes** of build time against the 3-hour limit. The commit timestamps show the timeline.
+
+| Session | Work | Time |
+|---|---|---|
+| 30 Nov, 21:20–22:00 | Read the SDK docs and types, set up the project, built the listing, post and archive pages, deployed to Vercel, fixed the production URL, and added the webhook, RSS, sitemap and robots | ~40 min |
+| 1 Dec, 19:00–19:35 | Tested the webhook end to end with a real publish, then added tests, CI, draft preview and this README | ~35 min |
+
+Not counted: creating the Opinly account and onboarding, and waiting for access to be granted.
 
 ## How I worked with AI
 

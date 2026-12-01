@@ -1,0 +1,9 @@
+{
+  "data": {
+    "changed": [
+      { "lastModified": "2026-12-01T19:04:18.688Z", "slug": "llm-visibility", "type": "post" },
+      { "lastModified": "2026-12-01T19:04:18.747Z", "slug": "", "type": "home" }
+    ]
+  },
+  "type": "content.routes-changed"
+}

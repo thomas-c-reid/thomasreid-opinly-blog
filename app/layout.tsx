@@ -28,6 +28,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {process.env.OPINLY_SHOW_DRAFT === "true" ? (
+          <p role="status" className="bg-amber-300 px-4 py-2 text-center text-sm font-medium text-amber-950">
+            Preview: showing unpublished drafts. This deployment is not the live site.
+          </p>
+        ) : null}
         <header className="border-b border-neutral-200 dark:border-neutral-800">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
             <Link href={blogPath(opinlyConfig)} className="font-semibold tracking-tight">

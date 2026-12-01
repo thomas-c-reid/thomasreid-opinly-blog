@@ -11,6 +11,13 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "https://thomasreid-opinly-blog-six.vercel.app";
 
+// Draft preview: OPINLY_SHOW_DRAFT=true is set only in Vercel's Preview
+// environment, so branch deploys show unpublished posts (behind Vercel's
+// deployment protection). Fail the build rather than leak drafts to production.
+if (process.env.VERCEL_ENV === "production" && process.env.OPINLY_SHOW_DRAFT === "true") {
+  throw new Error("OPINLY_SHOW_DRAFT must never be enabled on production: it publishes every draft.");
+}
+
 const nextConfig: NextConfig = {
   // The site is only a blog; a real customer's homepage would live here.
   async redirects() {
